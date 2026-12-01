@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:ismailmagdy/core/theme/app_colors.dart';
+import 'package:ismailmagdy/portfolio/presentation/components/mascot/interactive_pixel_mascot.dart';
 import 'package:ismailmagdy/portfolio/presentation/screens/splash_screen.dart';
 
 class Portfolio extends StatelessWidget {
@@ -9,5 +11,14 @@ class Portfolio extends StatelessWidget {
     title: "ismailmagdy",
     debugShowCheckedModeBanner: false,
     home: const SplashScreen(),
+    builder: (context, child) => Stack(
+      children: [
+        ?child,
+        const InteractivePixelMascot(
+          primaryColor: AppColors.primary,
+          accentColor: AppColors.primaryRedesign,
+        ),
+      ],
+    ),
   );
 }
