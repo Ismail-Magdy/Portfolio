@@ -62,10 +62,6 @@ enum EstimatorCurrency {
   final int roundStep;
 }
 
-/// Floating trigger button with an animated Arabic callout hint that opens
-/// the interactive "Project Estimator / Calculator" modal.
-///
-/// Place inside a root [Stack] (e.g. bottom-left corner).
 class ProjectEstimatorFloating extends StatefulWidget {
   const ProjectEstimatorFloating({
     super.key,
@@ -75,16 +71,16 @@ class ProjectEstimatorFloating extends StatefulWidget {
     this.navigatorKey,
   });
 
-  /// Horizontal offset from the left edge of the viewport.
+  /// Horizontal offset from the left edge of the viewport
   final double left;
 
-  /// Vertical offset from the bottom edge of the viewport.
+  /// Vertical offset from the bottom edge of the viewport
   final double bottom;
 
-  /// Optional override color. Defaults to [Theme.of(context).colorScheme.primary].
+  /// Optional override color. Defaults to [Theme.of(context).colorScheme.primary]
   final Color? accentColor;
 
-  /// Optional [NavigatorState] key when placed above [Navigator] (e.g. inside `MaterialApp.builder`).
+  /// Optional [NavigatorState] key when placed above [Navigator] (e.g. inside `MaterialApp.builder`)
   final GlobalKey<NavigatorState>? navigatorKey;
 
   @override
@@ -129,7 +125,7 @@ class _ProjectEstimatorFloatingState extends State<ProjectEstimatorFloating> {
       context: targetContext,
       useRootNavigator: true,
       barrierDismissible: true,
-      barrierLabel: 'إغلاق حاسبة المشروع',
+      barrierLabel: "إغلاق حاسبة المشروع",
       barrierColor: Colors.black.withValues(alpha: 0.45),
       transitionDuration: const Duration(milliseconds: 280),
       pageBuilder: (dialogContext, animation, secondaryAnimation) {
@@ -168,7 +164,7 @@ class _ProjectEstimatorFloatingState extends State<ProjectEstimatorFloating> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final isDark = theme.brightness == .dark;
     final primary = widget.accentColor ?? theme.colorScheme.primary;
     final hintVisible = _showPeriodicHint || _isHovered;
 
@@ -222,7 +218,7 @@ class _ProjectEstimatorFloatingState extends State<ProjectEstimatorFloating> {
                               ],
                             ),
                             child: Text(
-                              'احسب فكرة مشروعك في ثواني',
+                              "احسب فكرة مشروعك في ثواني",
                               style: TextStyle(
                                 color: isDark
                                     ? const Color(0xFFE8F1F2)
