@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:ismailmagdy/portfolio/presentation/components/estimator/display_row.dart';
 
 class CalculatorDisplayBox extends StatelessWidget {
-  const CalculatorDisplayBox({super.key, 
+  const CalculatorDisplayBox({
+    super.key,
     required this.estimatedPrice,
     required this.selectedType,
     required this.selectedFeatures,
@@ -25,10 +27,10 @@ class CalculatorDisplayBox extends StatelessWidget {
 
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(16),
+      padding: const .all(16),
       decoration: BoxDecoration(
         color: displayBg,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: .circular(16),
         border: Border.all(
           color: primaryColor.withValues(alpha: 0.45),
           width: 1.4,
@@ -44,7 +46,7 @@ class CalculatorDisplayBox extends StatelessWidget {
                 height: 8,
                 decoration: BoxDecoration(
                   color: const Color(0xFF22C55E),
-                  shape: BoxShape.circle,
+                  shape: .circle,
                   boxShadow: [
                     BoxShadow(
                       color: const Color(0xFF22C55E).withValues(alpha: 0.6),
@@ -59,22 +61,22 @@ class CalculatorDisplayBox extends StatelessWidget {
                 style: TextStyle(
                   color: primaryColor,
                   fontSize: 12,
-                  fontWeight: FontWeight.w700,
+                  fontWeight: .w700,
                 ),
               ),
               const Spacer(),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                padding: const .symmetric(horizontal: 8, vertical: 2),
                 decoration: BoxDecoration(
                   color: primaryColor.withValues(alpha: 0.16),
-                  borderRadius: BorderRadius.circular(999),
+                  borderRadius: .circular(999),
                 ),
                 child: Text(
                   '${selectedFeatures.length} مميزات',
                   style: TextStyle(
                     color: primaryColor,
                     fontSize: 11,
-                    fontWeight: FontWeight.w700,
+                    fontWeight: .w700,
                   ),
                 ),
               ),
@@ -89,7 +91,7 @@ class CalculatorDisplayBox extends StatelessWidget {
               style: const TextStyle(
                 color: Color(0xFFF8FAFC),
                 fontSize: 26,
-                fontWeight: FontWeight.w900,
+                fontWeight: .w900,
                 letterSpacing: 0.4,
               ),
             ),
@@ -102,16 +104,16 @@ class CalculatorDisplayBox extends StatelessWidget {
           const SizedBox(height: 12),
           Divider(height: 1, color: Colors.white.withValues(alpha: 0.08)),
           const SizedBox(height: 10),
-          _DisplayRow(label: 'النوع:', value: selectedType),
+          DisplayRow(label: 'النوع:', value: selectedType),
           const SizedBox(height: 4),
-          _DisplayRow(
+          DisplayRow(
             label: 'المميزات:',
             value: selectedFeatures.isEmpty
                 ? 'بدون مميزات إضافية'
                 : selectedFeatures.join(' • '),
           ),
           const SizedBox(height: 4),
-          _DisplayRow(label: 'الموعد:', value: selectedTimeline),
+          DisplayRow(label: 'الموعد:', value: selectedTimeline),
         ],
       ),
     );

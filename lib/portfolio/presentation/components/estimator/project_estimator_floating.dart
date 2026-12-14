@@ -1,11 +1,8 @@
 import 'dart:async';
-import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:ismailmagdy/core/constants/app_strings.dart';
-import 'package:url_launcher/url_launcher.dart';
+import 'package:ismailmagdy/portfolio/presentation/components/estimator/project_estimator_dialog.dart';
 
 /// Supported currencies for the live project cost estimator
 enum EstimatorCurrency {
@@ -129,7 +126,7 @@ class _ProjectEstimatorFloatingState extends State<ProjectEstimatorFloating> {
       barrierColor: Colors.black.withValues(alpha: 0.45),
       transitionDuration: const Duration(milliseconds: 280),
       pageBuilder: (dialogContext, animation, secondaryAnimation) {
-        return _ProjectEstimatorDialog(accentColor: widget.accentColor);
+        return ProjectEstimatorDialog(accentColor: widget.accentColor);
       },
       transitionBuilder: (dialogContext, animation, secondaryAnimation, child) {
         final curved = CurvedAnimation(
@@ -291,185 +288,4 @@ class _ProjectEstimatorFloatingState extends State<ProjectEstimatorFloating> {
   }
 }
 
-// =============================================================================
-// Digital Calculator Display Box
-// =============================================================================
-
-class _DisplayRow extends StatelessWidget {
-  const _DisplayRow({required this.label, required this.value});
-
-  final String label;
-  final String value;
-
-  @override
-  Widget build(BuildContext context) {
-    return RichText(
-      text: TextSpan(
-        style: const TextStyle(fontSize: 12, height: 1.45),
-        children: [
-          TextSpan(
-            text: '$label ',
-            style: const TextStyle(
-              color: Color(0xFF94A3B8),
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-          TextSpan(
-            text: value,
-            style: const TextStyle(
-              color: Color(0xFFE2E8F0),
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-// =============================================================================
-// Section Header & Calculator Keypad Chip
-// =============================================================================
-
-class _SectionHeader extends StatelessWidget {
-  const _SectionHeader({
-    required this.number,
-    required this.title,
-    required this.subtitle,
-    required this.primary,
-    required this.textPrimary,
-    required this.textSecondary,
-  });
-
-  final String number;
-  final String title;
-  final String subtitle;
-  final Color primary;
-  final Color textPrimary;
-  final Color textSecondary;
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      children: [
-        Container(
-          width: 22,
-          height: 22,
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            color: primary.withValues(alpha: 0.16),
-            borderRadius: BorderRadius.circular(6),
-          ),
-          child: Text(
-            number,
-            style: TextStyle(
-              color: primary,
-              fontSize: 12,
-              fontWeight: FontWeight.w800,
-            ),
-          ),
-        ),
-        const SizedBox(width: 8),
-        Text(
-          title,
-          style: TextStyle(
-            color: textPrimary,
-            fontSize: 14,
-            fontWeight: FontWeight.w700,
-          ),
-        ),
-        const SizedBox(width: 8),
-        Text(
-          '($subtitle)',
-          style: TextStyle(color: textSecondary, fontSize: 11.5),
-        ),
-      ],
-    );
-  }
-}
-
-class _KeypadChip extends StatelessWidget {
-  const _KeypadChip({
-    required this.label,
-    required this.selected,
-    required this.primary,
-    required this.surfaceBg,
-    required this.textPrimary,
-    required this.borderColor,
-    required this.onTap,
-    this.priceHint,
-    this.isMulti = false,
-  });
-
-  final String label;
-  final String? priceHint;
-  final bool selected;
-  final bool isMulti;
-  final Color primary;
-  final Color surfaceBg;
-  final Color textPrimary;
-  final Color borderColor;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(12),
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 160),
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
-          decoration: BoxDecoration(
-            color: selected ? primary.withValues(alpha: 0.16) : surfaceBg,
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(
-              color: selected ? primary : borderColor,
-              width: selected ? 1.5 : 1.0,
-            ),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (isMulti) ...[
-                Icon(
-                  selected
-                      ? Icons.check_box_rounded
-                      : Icons.check_box_outline_blank_rounded,
-                  size: 16,
-                  color: selected
-                      ? primary
-                      : textPrimary.withValues(alpha: 0.5),
-                ),
-                const SizedBox(width: 6),
-              ],
-              Text(
-                label,
-                style: TextStyle(
-                  color: selected ? primary : textPrimary,
-                  fontSize: 12.5,
-                  fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-                ),
-              ),
-              if (priceHint != null) ...[
-                const SizedBox(width: 6),
-                Text(
-                  '($priceHint)',
-                  style: TextStyle(
-                    color: selected
-                        ? primary.withValues(alpha: 0.85)
-                        : textPrimary.withValues(alpha: 0.55),
-                    fontSize: 11,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ],
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
 // 1088

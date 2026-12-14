@@ -5,7 +5,10 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:ismailmagdy/core/constants/app_strings.dart';
+import 'package:ismailmagdy/portfolio/presentation/components/estimator/calculator_display_box.dart';
+import 'package:ismailmagdy/portfolio/presentation/components/estimator/keypad_chip.dart';
 import 'package:ismailmagdy/portfolio/presentation/components/estimator/project_estimator_floating.dart';
+import 'package:ismailmagdy/portfolio/presentation/components/estimator/section_header.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class ProjectEstimatorDialog extends StatefulWidget {
@@ -299,7 +302,7 @@ class _ProjectEstimatorDialogState extends State<ProjectEstimatorDialog> {
                         const SizedBox(height: 14),
 
                         // Top Calculator Digital Display Box
-                        _CalculatorDisplayBox(
+                        CalculatorDisplayBox(
                           estimatedPrice: estimatedPrice,
                           selectedType: _selectedType,
                           selectedFeatures: _selectedFeatures,
@@ -311,7 +314,7 @@ class _ProjectEstimatorDialogState extends State<ProjectEstimatorDialog> {
                         const SizedBox(height: 20),
 
                         // Step 1: Project Type (Single Select)
-                        _SectionHeader(
+                        SectionHeader(
                           number: '1',
                           title: 'نوع الشغل',
                           subtitle: 'اختار نوع واحد',
@@ -327,7 +330,7 @@ class _ProjectEstimatorDialogState extends State<ProjectEstimatorDialog> {
                             final selected = _selectedType == entry.key;
                             final priceTag =
                                 '${_formatNumber(_convertAndRound(entry.value))} ${_currency.symbol}';
-                            return _KeypadChip(
+                            return KeypadChip(
                               label: entry.key,
                               priceHint: priceTag,
                               selected: selected,
@@ -344,7 +347,7 @@ class _ProjectEstimatorDialogState extends State<ProjectEstimatorDialog> {
                         const SizedBox(height: 20),
 
                         // Step 2: Features (Multi-Select)
-                        _SectionHeader(
+                        SectionHeader(
                           number: '2',
                           title: 'مميزات تهمك',
                           subtitle: 'تقدر تختار أكتر من ميزة',
@@ -360,7 +363,7 @@ class _ProjectEstimatorDialogState extends State<ProjectEstimatorDialog> {
                             final selected = _selectedFeatures.contains(
                               entry.key,
                             );
-                            return _KeypadChip(
+                            return KeypadChip(
                               label: entry.key,
                               priceHint: _formattedOptionDelta(entry.value),
                               selected: selected,
@@ -385,7 +388,7 @@ class _ProjectEstimatorDialogState extends State<ProjectEstimatorDialog> {
                         const SizedBox(height: 20),
 
                         // Step 3: Timeline (Single Select)
-                        _SectionHeader(
+                        SectionHeader(
                           number: '3',
                           title: 'موعد البدء المتوقع',
                           subtitle: 'اختار الموعد المناسب ليك',
@@ -402,7 +405,7 @@ class _ProjectEstimatorDialogState extends State<ProjectEstimatorDialog> {
                             final hint = entry.value > 1.0
                                 ? '+15% أولوية'
                                 : null;
-                            return _KeypadChip(
+                            return KeypadChip(
                               label: entry.key,
                               priceHint: hint,
                               selected: selected,
