@@ -176,8 +176,8 @@ class _ProjectEstimatorFloatingState extends State<ProjectEstimatorFloating> {
           onEnter: (_) => setState(() => _isHovered = true),
           onExit: (_) => setState(() => _isHovered = false),
           child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: .min,
+            crossAxisAlignment: .start,
             children: [
               // Animated Callout Hint Pill
               IgnorePointer(
@@ -190,13 +190,13 @@ class _ProjectEstimatorFloatingState extends State<ProjectEstimatorFloating> {
                     opacity: hintVisible ? 1.0 : 0.0,
                     duration: const Duration(milliseconds: 240),
                     child: Padding(
-                      padding: const EdgeInsets.only(bottom: 10),
+                      padding: const .only(bottom: 10),
                       child: GestureDetector(
                         onTap: _openEstimatorModal,
                         child: Directionality(
-                          textDirection: TextDirection.rtl,
+                          textDirection: .rtl,
                           child: Container(
-                            padding: const EdgeInsets.symmetric(
+                            padding: const .symmetric(
                               horizontal: 14,
                               vertical: 8,
                             ),
@@ -204,8 +204,8 @@ class _ProjectEstimatorFloatingState extends State<ProjectEstimatorFloating> {
                               color: isDark
                                   ? const Color(0xFF132238)
                                   : Colors.white,
-                              borderRadius: BorderRadius.circular(999),
-                              border: Border.all(
+                              borderRadius: .circular(999),
+                              border: .all(
                                 color: primary.withValues(alpha: 0.45),
                                 width: 1.2,
                               ),
@@ -224,8 +224,8 @@ class _ProjectEstimatorFloatingState extends State<ProjectEstimatorFloating> {
                                     ? const Color(0xFFE8F1F2)
                                     : const Color(0xFF1E293B),
                                 fontSize: 12.5,
-                                fontWeight: FontWeight.w600,
-                                decoration: TextDecoration.none,
+                                fontWeight: .w600,
+                                decoration: .none,
                               ),
                             ),
                           ),
@@ -243,13 +243,10 @@ class _ProjectEstimatorFloatingState extends State<ProjectEstimatorFloating> {
                   onTap: _openEstimatorModal,
                   child: AnimatedContainer(
                     duration: const Duration(milliseconds: 200),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 14,
-                    ),
+                    padding: const .symmetric(horizontal: 16, vertical: 14),
                     decoration: BoxDecoration(
                       color: primary,
-                      borderRadius: BorderRadius.circular(999),
+                      borderRadius: .circular(999),
                       boxShadow: [
                         BoxShadow(
                           color: primary.withValues(
@@ -261,7 +258,7 @@ class _ProjectEstimatorFloatingState extends State<ProjectEstimatorFloating> {
                       ],
                     ),
                     child: const Row(
-                      mainAxisSize: MainAxisSize.min,
+                      mainAxisSize: .min,
                       children: [
                         Icon(
                           Icons.calculate_rounded,
@@ -270,14 +267,14 @@ class _ProjectEstimatorFloatingState extends State<ProjectEstimatorFloating> {
                         ),
                         SizedBox(width: 8),
                         Directionality(
-                          textDirection: TextDirection.rtl,
+                          textDirection: .rtl,
                           child: Text(
-                            'احسب مشروعك',
+                            "احسب مشروعك",
                             style: TextStyle(
                               color: Colors.white,
                               fontSize: 13.5,
-                              fontWeight: FontWeight.w700,
-                              decoration: TextDecoration.none,
+                              fontWeight: .w700,
+                              decoration: .none,
                             ),
                           ),
                         ),
@@ -294,10 +291,7 @@ class _ProjectEstimatorFloatingState extends State<ProjectEstimatorFloating> {
   }
 }
 
-// =============================================================================
 // Center Estimator Modal
-// =============================================================================
-
 class _ProjectEstimatorDialog extends StatefulWidget {
   const _ProjectEstimatorDialog({this.accentColor});
 
