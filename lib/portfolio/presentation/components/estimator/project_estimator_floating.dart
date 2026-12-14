@@ -7,13 +7,42 @@ import 'package:flutter/services.dart';
 import 'package:ismailmagdy/core/constants/app_strings.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-/// Supported currencies for the live project cost estimator.
+/// Supported currencies for the live project cost estimator
 enum EstimatorCurrency {
-  egp(code: 'EGP', label: 'مصري', symbol: 'ج.م', rateFromUsd: 50.0, roundStep: 500),
-  usd(code: 'USD', label: 'دولار', symbol: r'$', rateFromUsd: 1.0, roundStep: 10),
-  sar(code: 'SAR', label: 'ريال', symbol: 'ر.س', rateFromUsd: 3.75, roundStep: 50),
-  eur(code: 'EUR', label: 'يورو', symbol: '€', rateFromUsd: 0.92, roundStep: 10);
+  //
+  egp(
+    code: "EGP",
+    label: "مصري",
+    symbol: "ج.م",
+    rateFromUsd: 50.0,
+    roundStep: 500,
+  ),
+  //
+  usd(
+    code: "USD",
+    label: "دولار",
+    symbol: r"$",
+    rateFromUsd: 1.0,
+    roundStep: 10,
+  ),
+  //
+  sar(
+    code: "SAR",
+    label: "ريال",
+    symbol: "ر.س",
+    rateFromUsd: 3.75,
+    roundStep: 50,
+  ),
+  //
+  eur(
+    code: "EUR",
+    label: "يورو",
+    symbol: "€",
+    rateFromUsd: 0.92,
+    roundStep: 10,
+  );
 
+  //
   const EstimatorCurrency({
     required this.code,
     required this.label,
@@ -388,8 +417,10 @@ class _ProjectEstimatorDialogState extends State<_ProjectEstimatorDialog> {
     final message = _buildFormattedMessage();
     await Clipboard.setData(ClipboardData(text: message));
 
-    final cleanNumber =
-        AppStrings.whatsAppNumber.replaceAll(RegExp(r'[^0-9]'), '');
+    final cleanNumber = AppStrings.whatsAppNumber.replaceAll(
+      RegExp(r'[^0-9]'),
+      '',
+    );
     final uri = Uri.parse(
       'https://wa.me/$cleanNumber?text=${Uri.encodeComponent(message)}',
     );
@@ -408,12 +439,15 @@ class _ProjectEstimatorDialogState extends State<_ProjectEstimatorDialog> {
         : math.min(500.0, screenSize.width * 0.9);
 
     final cardBg = isDark ? const Color(0xFF0D1B2A) : const Color(0xFFFDFBF7);
-    final surfaceBg =
-        isDark ? const Color(0xFF15263B) : const Color(0xFFF1ECE1);
-    final textPrimary =
-        isDark ? const Color(0xFFE8F1F2) : const Color(0xFF1E293B);
-    final textSecondary =
-        isDark ? const Color(0xFF94A3B8) : const Color(0xFF64748B);
+    final surfaceBg = isDark
+        ? const Color(0xFF15263B)
+        : const Color(0xFFF1ECE1);
+    final textPrimary = isDark
+        ? const Color(0xFFE8F1F2)
+        : const Color(0xFF1E293B);
+    final textSecondary = isDark
+        ? const Color(0xFF94A3B8)
+        : const Color(0xFF64748B);
     final borderColor = isDark
         ? Colors.white.withValues(alpha: 0.1)
         : Colors.black.withValues(alpha: 0.08);
@@ -486,10 +520,7 @@ class _ProjectEstimatorDialogState extends State<_ProjectEstimatorDialog> {
                       IconButton(
                         onPressed: () => Navigator.of(context).pop(),
                         tooltip: 'إغلاق',
-                        icon: Icon(
-                          Icons.close_rounded,
-                          color: textSecondary,
-                        ),
+                        icon: Icon(Icons.close_rounded, color: textSecondary),
                       ),
                     ],
                   ),
@@ -526,19 +557,22 @@ class _ProjectEstimatorDialogState extends State<_ProjectEstimatorDialog> {
                                     onTap: () =>
                                         setState(() => _currency = curr),
                                     child: AnimatedContainer(
-                                      duration:
-                                          const Duration(milliseconds: 160),
+                                      duration: const Duration(
+                                        milliseconds: 160,
+                                      ),
                                       padding: const EdgeInsets.symmetric(
                                         horizontal: 11,
                                         vertical: 6,
                                       ),
                                       decoration: BoxDecoration(
                                         color: selected ? primary : surfaceBg,
-                                        borderRadius:
-                                            BorderRadius.circular(999),
+                                        borderRadius: BorderRadius.circular(
+                                          999,
+                                        ),
                                         border: Border.all(
-                                          color:
-                                              selected ? primary : borderColor,
+                                          color: selected
+                                              ? primary
+                                              : borderColor,
                                         ),
                                       ),
                                       child: Text(
@@ -620,8 +654,9 @@ class _ProjectEstimatorDialogState extends State<_ProjectEstimatorDialog> {
                           spacing: 8,
                           runSpacing: 8,
                           children: _featurePricesUsd.entries.map((entry) {
-                            final selected =
-                                _selectedFeatures.contains(entry.key);
+                            final selected = _selectedFeatures.contains(
+                              entry.key,
+                            );
                             return _KeypadChip(
                               label: entry.key,
                               priceHint: _formattedOptionDelta(entry.value),
@@ -661,7 +696,9 @@ class _ProjectEstimatorDialogState extends State<_ProjectEstimatorDialog> {
                           runSpacing: 8,
                           children: _timelineMultipliers.entries.map((entry) {
                             final selected = _selectedTimeline == entry.key;
-                            final hint = entry.value > 1.0 ? '+15% أولوية' : null;
+                            final hint = entry.value > 1.0
+                                ? '+15% أولوية'
+                                : null;
                             return _KeypadChip(
                               label: entry.key,
                               priceHint: hint,
@@ -714,8 +751,9 @@ class _ProjectEstimatorDialogState extends State<_ProjectEstimatorDialog> {
                       OutlinedButton.icon(
                         onPressed: _copySummary,
                         style: OutlinedButton.styleFrom(
-                          foregroundColor:
-                              _copiedRecently ? primary : textPrimary,
+                          foregroundColor: _copiedRecently
+                              ? primary
+                              : textPrimary,
                           side: BorderSide(
                             color: _copiedRecently ? primary : borderColor,
                           ),
@@ -776,8 +814,9 @@ class _CalculatorDisplayBox extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final displayBg =
-        isDark ? const Color(0xFF07111D) : const Color(0xFF0F172A);
+    final displayBg = isDark
+        ? const Color(0xFF07111D)
+        : const Color(0xFF0F172A);
 
     return Container(
       width: double.infinity,
@@ -853,16 +892,10 @@ class _CalculatorDisplayBox extends StatelessWidget {
           const SizedBox(height: 2),
           const Text(
             'تقدير مبدئي قابل للتعديل حسب تفاصيل المشروع النهائية',
-            style: TextStyle(
-              color: Color(0xFF94A3B8),
-              fontSize: 11,
-            ),
+            style: TextStyle(color: Color(0xFF94A3B8), fontSize: 11),
           ),
           const SizedBox(height: 12),
-          Divider(
-            height: 1,
-            color: Colors.white.withValues(alpha: 0.08),
-          ),
+          Divider(height: 1, color: Colors.white.withValues(alpha: 0.08)),
           const SizedBox(height: 10),
           _DisplayRow(label: 'النوع:', value: selectedType),
           const SizedBox(height: 4),
@@ -966,10 +999,7 @@ class _SectionHeader extends StatelessWidget {
         const SizedBox(width: 8),
         Text(
           '($subtitle)',
-          style: TextStyle(
-            color: textSecondary,
-            fontSize: 11.5,
-          ),
+          style: TextStyle(color: textSecondary, fontSize: 11.5),
         ),
       ],
     );
@@ -1026,7 +1056,9 @@ class _KeypadChip extends StatelessWidget {
                       ? Icons.check_box_rounded
                       : Icons.check_box_outline_blank_rounded,
                   size: 16,
-                  color: selected ? primary : textPrimary.withValues(alpha: 0.5),
+                  color: selected
+                      ? primary
+                      : textPrimary.withValues(alpha: 0.5),
                 ),
                 const SizedBox(width: 6),
               ],
@@ -1058,3 +1090,4 @@ class _KeypadChip extends StatelessWidget {
     );
   }
 }
+// 1088
