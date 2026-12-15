@@ -138,7 +138,7 @@ class _ProjectEstimatorDialogState extends State<ProjectEstimatorDialog> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final isDark = theme.brightness == .dark;
     final primary = widget.accentColor ?? theme.colorScheme.primary;
     final screenSize = MediaQuery.sizeOf(context);
     final isMobile = screenSize.width < 600;
@@ -187,7 +187,7 @@ class _ProjectEstimatorDialogState extends State<ProjectEstimatorDialog> {
               children: [
                 // Header
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 16, 20, 10),
+                  padding: const .fromLTRB(16, 16, 20, 10),
                   child: Row(
                     children: [
                       Container(
@@ -268,7 +268,7 @@ class _ProjectEstimatorDialogState extends State<ProjectEstimatorDialog> {
                                       duration: const Duration(
                                         milliseconds: 160,
                                       ),
-                                      padding: const EdgeInsets.symmetric(
+                                      padding: const .symmetric(
                                         horizontal: 11,
                                         vertical: 6,
                                       ),
@@ -437,19 +437,16 @@ class _ProjectEstimatorDialogState extends State<ProjectEstimatorDialog> {
                           style: ElevatedButton.styleFrom(
                             backgroundColor: const Color(0xFF16A34A),
                             foregroundColor: Colors.white,
-                            padding: const EdgeInsets.symmetric(vertical: 14),
+                            padding: const .symmetric(vertical: 14),
                             shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(14),
+                              borderRadius: .circular(14),
                             ),
                             elevation: 0,
                           ),
                           icon: const Icon(Icons.chat_rounded, size: 19),
                           label: const Text(
                             'ابعت التفاصيل على واتساب',
-                            style: TextStyle(
-                              fontSize: 13.5,
-                              fontWeight: FontWeight.w700,
-                            ),
+                            style: TextStyle(fontSize: 13.5, fontWeight: .w700),
                           ),
                         ),
                       ),
@@ -463,12 +460,12 @@ class _ProjectEstimatorDialogState extends State<ProjectEstimatorDialog> {
                           side: BorderSide(
                             color: _copiedRecently ? primary : borderColor,
                           ),
-                          padding: const EdgeInsets.symmetric(
+                          padding: const .symmetric(
                             horizontal: 14,
                             vertical: 14,
                           ),
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(14),
+                            borderRadius: .circular(14),
                           ),
                         ),
                         icon: Icon(
@@ -481,7 +478,7 @@ class _ProjectEstimatorDialogState extends State<ProjectEstimatorDialog> {
                           _copiedRecently ? 'تم النسخ' : 'نسخ الملخص',
                           style: const TextStyle(
                             fontSize: 13,
-                            fontWeight: FontWeight.w600,
+                            fontWeight: .w600,
                           ),
                         ),
                       ),

@@ -52,10 +52,10 @@ enum EstimatorCurrency {
   final String label;
   final String symbol;
 
-  /// Conversion multiplier relative to 1 USD (easy to adjust anytime).
+  /// Conversion multiplier relative to 1 USD (easy to adjust anytime)
   final double rateFromUsd;
 
-  /// Rounding step so displayed prices look clean in each currency.
+  /// Rounding step so displayed prices look clean in each currency
   final int roundStep;
 }
 
