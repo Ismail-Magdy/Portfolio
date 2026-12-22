@@ -41,4 +41,10 @@ class AppImages {
 
   // Rentora
   static const String rentoraImage = "assets/images/projects/rentora.webp";
+
+  // Gharsa
+  static const String gharsaImageOut =
+      "assets/images/projects/gharsa-cover.webp";
+  static const String gharsaImageIn =
+      "assets/images/projects/gharsa-cover.webp";
 }
