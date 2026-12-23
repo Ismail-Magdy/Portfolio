@@ -5,6 +5,7 @@ import 'dart:ui';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:ismailmagdy/core/theme/app_colors.dart';
 import 'package:ismailmagdy/core/constants/app_strings.dart';
+import 'package:ismailmagdy/portfolio/presentation/components/winter_snow/snow_surface_registry.dart';
 
 class MobileBottomNavbar extends StatelessWidget {
   final GlobalKey aboutKey;
@@ -72,38 +73,48 @@ class MobileBottomNavbar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SafeArea(
-      child: Container(
-        margin: const .only(bottom: 20, left: 16, right: 16),
-        height: 64,
-        decoration: BoxDecoration(
-          color: Colors.white.withValues(alpha: 0.05),
-          borderRadius: .circular(32),
-          border: .all(color: Colors.white.withValues(alpha: 0.1), width: 1),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.2),
-              blurRadius: 10,
-              offset: const Offset(0, 4),
-            ),
-          ],
+      child: Padding(
+        padding: const .only(bottom: 20, left: 16, right: 16),
+        child: SnowSurface(
+          id: 'navbar-mobile-bottom',
+          config: const SnowSurfaceConfig(horizontalInset: 26, maxDepth: 8),
+          child: _buildBar(),
         ),
-        child: ClipRRect(
-          borderRadius: .circular(32),
-          child: BackdropFilter(
-            filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
-            child: SingleChildScrollView(
-              scrollDirection: .horizontal,
-              padding: const .symmetric(horizontal: 8),
-              child: Row(
-                crossAxisAlignment: .center,
-                children: [
-                  _buildNavItem(AppStrings.about, null, 0, onTap: _scrollToTop),
-                  _buildNavItem(AppStrings.skills, skillsKey, 1),
-                  _buildNavItem(AppStrings.projects, projectsKey, 2),
-                  _buildNavItem(AppStrings.experience, experienceKey, 3),
-                  _buildNavItem(AppStrings.packages, packagesKey, 4),
-                ],
-              ),
+      ),
+    );
+  }
+
+  Widget _buildBar() {
+    return Container(
+      height: 64,
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.05),
+        borderRadius: .circular(32),
+        border: .all(color: Colors.white.withValues(alpha: 0.1), width: 1),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.2),
+            blurRadius: 10,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: ClipRRect(
+        borderRadius: .circular(32),
+        child: BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
+          child: SingleChildScrollView(
+            scrollDirection: .horizontal,
+            padding: const .symmetric(horizontal: 8),
+            child: Row(
+              crossAxisAlignment: .center,
+              children: [
+                _buildNavItem(AppStrings.about, null, 0, onTap: _scrollToTop),
+                _buildNavItem(AppStrings.skills, skillsKey, 1),
+                _buildNavItem(AppStrings.projects, projectsKey, 2),
+                _buildNavItem(AppStrings.experience, experienceKey, 3),
+                _buildNavItem(AppStrings.packages, packagesKey, 4),
+              ],
             ),
           ),
         ),

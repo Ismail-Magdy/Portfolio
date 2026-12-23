@@ -5,6 +5,8 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:ismailmagdy/core/constants/app_strings.dart';
 import 'package:ismailmagdy/core/theme/app_colors.dart';
 import 'package:ismailmagdy/portfolio/presentation/components/nav_bar/widgets/logo_widget.dart';
+import 'package:ismailmagdy/portfolio/presentation/components/winter_snow/snow_surface_registry.dart';
+import 'package:ismailmagdy/portfolio/presentation/components/winter_snow/snow_toggle_button.dart';
 
 class NavBarDesktopView extends StatefulWidget {
   const NavBarDesktopView({
@@ -42,87 +44,92 @@ class _NavBarDesktopViewState extends State<NavBarDesktopView> {
   Widget build(BuildContext context) {
     return Align(
       alignment: .centerLeft,
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 300),
-        curve: Curves.easeInOut,
-        margin: const .only(top: 20, left: 24, right: 24),
-        height: 64,
-        width: widget.screenWidth - 48,
-        decoration: BoxDecoration(
-          color: Colors.white.withValues(alpha: 0.05),
-          borderRadius: .circular(32),
-          border: .all(color: Colors.white.withValues(alpha: 0.1), width: 1),
-        ),
-        // Liquid glass effect
-        child: ClipRRect(
-          borderRadius: .circular(32),
-          child: BackdropFilter(
-            filter: ImageFilter.blur(sigmaX: 5, sigmaY: 5),
-            child: SingleChildScrollView(
-              scrollDirection: .horizontal,
-              physics: const NeverScrollableScrollPhysics(),
-              child: SizedBox(
-                width: widget.screenWidth - 48,
-                height: 64,
-                child: Stack(
-                  alignment: .centerLeft,
-                  children: [
-                    // Logo + Visitor Count
-                    Positioned(
-                      left: 0,
-                      child: GestureDetector(
-                        onTap: () => _scrollToTop(context),
-                        child: Container(
-                          width: 64,
-                          height: 64,
-                          alignment: .center,
-                          child: const LogoWidget(),
+      child: SnowSurface(
+        id: 'navbar-desktop',
+        config: const SnowSurfaceConfig(horizontalInset: 26, maxDepth: 9),
+        child: _buildBar(context),
+      ),
+    );
+  }
+
+  Widget _buildBar(BuildContext context) {
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 300),
+      curve: Curves.easeInOut,
+      margin: const .only(top: 20, left: 24, right: 24),
+      height: 64,
+      width: widget.screenWidth - 48,
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.05),
+        borderRadius: .circular(32),
+        border: .all(color: Colors.white.withValues(alpha: 0.1), width: 1),
+      ),
+      // Liquid glass effect
+      child: ClipRRect(
+        borderRadius: .circular(32),
+        child: BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: 5, sigmaY: 5),
+          child: SingleChildScrollView(
+            scrollDirection: .horizontal,
+            physics: const NeverScrollableScrollPhysics(),
+            child: SizedBox(
+              width: widget.screenWidth - 48,
+              height: 64,
+              child: Stack(
+                alignment: .centerLeft,
+                children: [
+                  // Logo + Visitor Count
+                  Positioned(
+                    left: 0,
+                    child: GestureDetector(
+                      onTap: () => _scrollToTop(context),
+                      child: Container(
+                        width: 64,
+                        height: 64,
+                        alignment: .center,
+                        child: const LogoWidget(),
+                      ),
+                    ),
+                  ),
+                  //
+                  // Winter snow toggle (only rendered Dec 21 – Mar 20)
+                  const Positioned(left: 64, child: SnowToggleButton()),
+                  //
+                  // Navigation
+                  Positioned(
+                    right: 20,
+                    child: Row(
+                      mainAxisSize: .min,
+                      children: [
+                        //
+                        _buildNavItem(
+                          AppStrings.about,
+                          null,
+                          onTap: () => _scrollToTop(context),
                         ),
-                      ),
+                        //
+                        const SizedBox(width: 20),
+                        //
+                        _buildNavItem(AppStrings.skills, widget.skillsKey),
+                        //
+                        const SizedBox(width: 20),
+                        //
+                        _buildNavItem(AppStrings.projects, widget.projectsKey),
+                        //
+                        const SizedBox(width: 20),
+                        //
+                        _buildNavItem(AppStrings.packages, widget.packagesKey),
+                        //
+                        _buildNavItem(
+                          AppStrings.experience,
+                          widget.experienceKey,
+                        ),
+                        //
+                      ],
                     ),
-                    //
-                    // Navigation
-                    Positioned(
-                      right: 20,
-                      child: Row(
-                        mainAxisSize: .min,
-                        children: [
-                          //
-                          _buildNavItem(
-                            AppStrings.about,
-                            null,
-                            onTap: () => _scrollToTop(context),
-                          ),
-                          //
-                          const SizedBox(width: 20),
-                          //
-                          _buildNavItem(AppStrings.skills, widget.skillsKey),
-                          //
-                          const SizedBox(width: 20),
-                          //
-                          _buildNavItem(
-                            AppStrings.projects,
-                            widget.projectsKey,
-                          ),
-                          //
-                          const SizedBox(width: 20),
-                          //
-                          _buildNavItem(
-                            AppStrings.packages,
-                            widget.packagesKey,
-                          ),
-                          //
-                          _buildNavItem(
-                            AppStrings.experience,
-                            widget.experienceKey,
-                          ),
-                          //
-                        ],
-                      ),
-                    ),
-                    //
-                  ],
-                ),
+                  ),
+                  //
+                ],
               ),
             ),
           ),

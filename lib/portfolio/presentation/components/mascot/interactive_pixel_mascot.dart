@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:ismailmagdy/portfolio/presentation/components/mascot/pixel_mascot_painter.dart';
 import 'package:ismailmagdy/portfolio/presentation/components/mascot/retro_speech_bubble.dart';
+import 'package:ismailmagdy/portfolio/presentation/components/winter_snow/snow_surface_registry.dart';
 
 /// Emotional states for the 8-bit pixel mascot
 enum MascotMood { idle, mischievous, excited, angry, shy, dizzy }
@@ -195,7 +196,7 @@ class _InteractivePixelMascotState extends State<InteractivePixelMascot>
       _moodResetTimer = Timer(duration, () {
         if (!mounted || _isDragging) return;
         setState(() {
-          _mood = _isHovered ? MascotMood.shy : MascotMood.idle;
+          _mood = _isHovered ? .shy : .idle;
         });
       });
     }
@@ -362,13 +363,13 @@ class _InteractivePixelMascotState extends State<InteractivePixelMascot>
       _velocity = details.velocity.pixelsPerSecond;
       _lastTickElapsed = null;
       _physicsTicker.start();
-      _setMood(MascotMood.dizzy, duration: const Duration(milliseconds: 2200));
+      _setMood(.dizzy, duration: const Duration(milliseconds: 2200));
       _showSpeech(
         speed > 950 ? 'Aaaah, My pixels' : 'Boing',
         duration: const Duration(seconds: 2),
       );
     } else {
-      _setMood(MascotMood.excited, duration: const Duration(seconds: 2));
+      _setMood(.excited, duration: const Duration(seconds: 2));
     }
   }
 
@@ -403,143 +404,156 @@ class _InteractivePixelMascotState extends State<InteractivePixelMascot>
             Positioned(
               left: _position.dx,
               top: _position.dy,
-              child: SizedBox(
-                width: widget.size,
-                height: widget.size,
-                child: Stack(
-                  clipBehavior: .none,
-                  children: [
-                    if (_activeSpeech != null)
-                      Positioned(
-                        bottom: showBelow ? null : widget.size + 12,
-                        top: showBelow ? widget.size + 12 : null,
-                        right: alignRight ? 0 : null,
-                        left: alignRight ? null : 0,
-                        child: IgnorePointer(
-                          ignoring: !_speechVisible,
-                          child: AnimatedOpacity(
-                            opacity: _speechVisible ? 1.0 : 0.0,
-                            duration: const Duration(milliseconds: 180),
-                            child: AnimatedScale(
-                              scale: _speechVisible ? 1.0 : 0.85,
+              // Snow can settle on the mascot's head, falls off when it is
+              // dragged, and snowballs bounce off it
+              child: SnowSurface(
+                id: 'mascot',
+                config: SnowSurfaceConfig(
+                  horizontalInset: widget.size * 0.26,
+                  topInset: widget.size * 0.1,
+                  maxDepth: 6,
+                  shedOnMove: true,
+                  isObstacle: true,
+                ),
+                child: SizedBox(
+                  width: widget.size,
+                  height: widget.size,
+                  child: Stack(
+                    clipBehavior: .none,
+                    children: [
+                      if (_activeSpeech != null)
+                        Positioned(
+                          bottom: showBelow ? null : widget.size + 12,
+                          top: showBelow ? widget.size + 12 : null,
+                          right: alignRight ? 0 : null,
+                          left: alignRight ? null : 0,
+                          child: IgnorePointer(
+                            ignoring: !_speechVisible,
+                            child: AnimatedOpacity(
+                              opacity: _speechVisible ? 1.0 : 0.0,
                               duration: const Duration(milliseconds: 180),
-                              curve: Curves.easeOutBack,
-                              alignment: showBelow
-                                  ? (alignRight ? .topRight : .topLeft)
-                                  : (alignRight ? .bottomRight : .bottomLeft),
-                              child: GestureDetector(
-                                onTap: () =>
-                                    setState(() => _speechVisible = false),
-                                child: RetroSpeechBubble(
-                                  text: _activeSpeech!,
-                                  accentColor: widget.accentColor,
+                              child: AnimatedScale(
+                                scale: _speechVisible ? 1.0 : 0.85,
+                                duration: const Duration(milliseconds: 180),
+                                curve: Curves.easeOutBack,
+                                alignment: showBelow
+                                    ? (alignRight ? .topRight : .topLeft)
+                                    : (alignRight ? .bottomRight : .bottomLeft),
+                                child: GestureDetector(
+                                  onTap: () =>
+                                      setState(() => _speechVisible = false),
+                                  child: RetroSpeechBubble(
+                                    text: _activeSpeech!,
+                                    accentColor: widget.accentColor,
+                                  ),
                                 ),
                               ),
                             ),
                           ),
                         ),
-                      ),
-                    MouseRegion(
-                      cursor: _isDragging
-                          ? SystemMouseCursors.grabbing
-                          : SystemMouseCursors.grab,
-                      onEnter: (_) {
-                        setState(() => _isHovered = true);
-                        if (_mood == .idle) {
-                          _setMood(
-                            .mischievous,
-                            duration: const Duration(seconds: 2),
-                          );
-                        }
-                      },
-                      onExit: (_) {
-                        setState(() => _isHovered = false);
-                      },
-                      child: GestureDetector(
-                        behavior: .opaque,
-                        onTap: _handleTap,
-                        onPanStart: _handlePanStart,
-                        onPanUpdate: _handlePanUpdate,
-                        onPanEnd: _handlePanEnd,
-                        child: AnimatedBuilder(
-                          animation: Listenable.merge([
-                            _idleController,
-                            _bounceController,
-                            _shakeController,
-                          ]),
-                          builder: (context, child) {
-                            final t = _idleController.value;
-                            final bobY = _isDragging
-                                ? -6.0
-                                : math.sin(t * math.pi) * -5.0;
+                      MouseRegion(
+                        cursor: _isDragging
+                            ? SystemMouseCursors.grabbing
+                            : SystemMouseCursors.grab,
+                        onEnter: (_) {
+                          setState(() => _isHovered = true);
+                          if (_mood == .idle) {
+                            _setMood(
+                              .mischievous,
+                              duration: const Duration(seconds: 2),
+                            );
+                          }
+                        },
+                        onExit: (_) {
+                          setState(() => _isHovered = false);
+                        },
+                        child: GestureDetector(
+                          behavior: .opaque,
+                          onTap: _handleTap,
+                          onPanStart: _handlePanStart,
+                          onPanUpdate: _handlePanUpdate,
+                          onPanEnd: _handlePanEnd,
+                          child: AnimatedBuilder(
+                            animation: Listenable.merge([
+                              _idleController,
+                              _bounceController,
+                              _shakeController,
+                            ]),
+                            builder: (context, child) {
+                              final t = _idleController.value;
+                              final bobY = _isDragging
+                                  ? -6.0
+                                  : math.sin(t * math.pi) * -5.0;
 
-                            final b = _bounceController.value;
-                            final squash = _bounceController.isAnimating
-                                ? math.sin(b * math.pi * 2) * (1.0 - b) * 0.22
-                                : 0.0;
-                            final scaleX =
-                                (_isHovered && !_isDragging ? 1.06 : 1.0) +
-                                squash;
-                            final scaleY =
-                                (_isHovered && !_isDragging ? 1.06 : 1.0) -
-                                squash;
+                              final b = _bounceController.value;
+                              final squash = _bounceController.isAnimating
+                                  ? math.sin(b * math.pi * 2) * (1.0 - b) * 0.22
+                                  : 0.0;
+                              final scaleX =
+                                  (_isHovered && !_isDragging ? 1.06 : 1.0) +
+                                  squash;
+                              final scaleY =
+                                  (_isHovered && !_isDragging ? 1.06 : 1.0) -
+                                  squash;
 
-                            final s = _shakeController.value;
-                            final shakeX = _shakeController.isAnimating
-                                ? math.sin(s * math.pi * 6) * (1.0 - s) * 6.0
-                                : 0.0;
+                              final s = _shakeController.value;
+                              final shakeX = _shakeController.isAnimating
+                                  ? math.sin(s * math.pi * 6) * (1.0 - s) * 6.0
+                                  : 0.0;
 
-                            return Column(
-                              mainAxisSize: .min,
-                              children: [
-                                Expanded(
-                                  child: Transform.translate(
-                                    offset: Offset(shakeX, bobY),
-                                    child: Transform.rotate(
-                                      angle: _dragTilt,
-                                      child: Transform.scale(
-                                        scaleX: scaleX,
-                                        scaleY: scaleY,
-                                        alignment: .bottomCenter,
-                                        child: RepaintBoundary(
-                                          child: CustomPaint(
-                                            size: Size.square(widget.size),
-                                            painter: PixelMascotPainter(
-                                              mood: _mood,
-                                              isBlinking: _isBlinking,
-                                              primaryColor: widget.primaryColor,
-                                              accentColor: widget.accentColor,
-                                              pulsePhase: t,
+                              return Column(
+                                mainAxisSize: .min,
+                                children: [
+                                  Expanded(
+                                    child: Transform.translate(
+                                      offset: Offset(shakeX, bobY),
+                                      child: Transform.rotate(
+                                        angle: _dragTilt,
+                                        child: Transform.scale(
+                                          scaleX: scaleX,
+                                          scaleY: scaleY,
+                                          alignment: .bottomCenter,
+                                          child: RepaintBoundary(
+                                            child: CustomPaint(
+                                              size: Size.square(widget.size),
+                                              painter: PixelMascotPainter(
+                                                mood: _mood,
+                                                isBlinking: _isBlinking,
+                                                primaryColor:
+                                                    widget.primaryColor,
+                                                accentColor: widget.accentColor,
+                                                pulsePhase: t,
+                                              ),
                                             ),
                                           ),
                                         ),
                                       ),
                                     ),
                                   ),
-                                ),
-                                Transform.scale(
-                                  scaleX: _isDragging
-                                      ? 0.55
-                                      : 0.88 - (t * 0.14),
-                                  scaleY: 1.0,
-                                  child: Container(
-                                    width: widget.size * 0.62,
-                                    height: 5,
-                                    decoration: BoxDecoration(
-                                      color: Colors.black.withValues(
-                                        alpha: _isDragging ? 0.16 : 0.28,
+                                  Transform.scale(
+                                    scaleX: _isDragging
+                                        ? 0.55
+                                        : 0.88 - (t * 0.14),
+                                    scaleY: 1.0,
+                                    child: Container(
+                                      width: widget.size * 0.62,
+                                      height: 5,
+                                      decoration: BoxDecoration(
+                                        color: Colors.black.withValues(
+                                          alpha: _isDragging ? 0.16 : 0.28,
+                                        ),
+                                        borderRadius: .circular(2),
                                       ),
-                                      borderRadius: .circular(2),
                                     ),
                                   ),
-                                ),
-                              ],
-                            );
-                          },
+                                ],
+                              );
+                            },
+                          ),
                         ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),

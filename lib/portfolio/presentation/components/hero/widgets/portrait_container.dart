@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:ismailmagdy/core/constants/app_images.dart';
 import 'package:ismailmagdy/core/theme/app_colors.dart';
 import 'package:ismailmagdy/portfolio/presentation/components/hero/widgets/portrait_background.dart';
+import 'package:ismailmagdy/portfolio/presentation/components/winter_snow/snow_surface_registry.dart';
 
 class PortraitContainer extends StatefulWidget {
   const PortraitContainer({super.key});
@@ -99,25 +100,32 @@ class _PortraitContainerState extends State<PortraitContainer>
                     },
                   ),
                   // The actual square profile image
-                  Container(
-                    width: imageSize,
-                    height: imageSize,
-                    decoration: BoxDecoration(
-                      color: AppColors.backgroundDark,
-                      borderRadius: borderRadius,
-                      boxShadow: [
-                        BoxShadow(
-                          color: AppColors.backgroundDark.withValues(
-                            alpha: 0.8,
-                          ),
-                          blurRadius: 15,
-                          spreadRadius: 2,
-                        ),
-                      ],
+                  SnowSurface(
+                    id: "hero-photo",
+                    config: const SnowSurfaceConfig(
+                      horizontalInset: 10,
+                      maxDepth: 14,
                     ),
-                    child: ClipRRect(
-                      borderRadius: borderRadius,
-                      child: Image.asset(AppImages.profileImage, fit: .cover),
+                    child: Container(
+                      width: imageSize,
+                      height: imageSize,
+                      decoration: BoxDecoration(
+                        color: AppColors.backgroundDark,
+                        borderRadius: borderRadius,
+                        boxShadow: [
+                          BoxShadow(
+                            color: AppColors.backgroundDark.withValues(
+                              alpha: 0.8,
+                            ),
+                            blurRadius: 15,
+                            spreadRadius: 2,
+                          ),
+                        ],
+                      ),
+                      child: ClipRRect(
+                        borderRadius: borderRadius,
+                        child: Image.asset(AppImages.profileImage, fit: .cover),
+                      ),
                     ),
                   ),
                   //
@@ -130,4 +138,3 @@ class _PortraitContainerState extends State<PortraitContainer>
     );
   }
 }
-// 137

@@ -50,6 +50,11 @@ class AppStrings {
   /// Footer
   static const String copyright = "© 2026 Ismail Magdy . All rights reserved";
 
+  /// Winter Snow
+  static const String snowOn = "تساقط الثلج";
+  static const String snowOff = "إيقاف الثلج";
+  static const String snowClear = "مسح الثلج";
+
   /// Another Strings
   static const String gitHub = "GitHub";
 }
