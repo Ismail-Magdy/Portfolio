@@ -5,7 +5,6 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:ismailmagdy/core/constants/app_strings.dart';
 import 'package:ismailmagdy/core/theme/app_colors.dart';
 import 'package:ismailmagdy/portfolio/presentation/components/nav_bar/widgets/logo_widget.dart';
-import 'package:ismailmagdy/portfolio/presentation/components/winter_snow/snow_surface_registry.dart';
 import 'package:ismailmagdy/portfolio/presentation/components/winter_snow/snow_toggle_button.dart';
 
 class NavBarDesktopView extends StatefulWidget {
@@ -44,11 +43,7 @@ class _NavBarDesktopViewState extends State<NavBarDesktopView> {
   Widget build(BuildContext context) {
     return Align(
       alignment: .centerLeft,
-      child: SnowSurface(
-        id: 'navbar-desktop',
-        config: const SnowSurfaceConfig(horizontalInset: 26, maxDepth: 9),
-        child: _buildBar(context),
-      ),
+      child: _buildBar(context),
     );
   }
 

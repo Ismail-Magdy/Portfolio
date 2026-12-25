@@ -18,6 +18,7 @@ dependencies:
   url_launcher: ^6.2.5
   provider: ^6.1.1
   visibility_detector: ^0.4.0+2
+  video_player: ^2.14.1
 
 dev_dependencies:
   flutter_test:
@@ -55,3 +56,4 @@ flutter:
     - assets/images/experience/ieee/
     - assets/images/experience/mega/
     - assets/images/experience/nti/
+    - assets/videos/

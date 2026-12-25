@@ -51,9 +51,9 @@ class AppStrings {
   static const String copyright = "© 2026 Ismail Magdy . All rights reserved";
 
   /// Winter Snow
-  static const String snowOn = "تساقط الثلج";
-  static const String snowOff = "إيقاف الثلج";
-  static const String snowClear = "مسح الثلج";
+  static const String snowOn = "Turn on snow";
+  static const String snowOff = "Turn off snow";
+  static const String snowClear = "Clear snow";
 
   /// Another Strings
   static const String gitHub = "GitHub";
