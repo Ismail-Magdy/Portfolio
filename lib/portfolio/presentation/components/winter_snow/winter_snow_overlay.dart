@@ -8,24 +8,10 @@ import 'package:flutter/widgets.dart';
 import 'package:ismailmagdy/portfolio/presentation/components/winter_snow/snow_physics_controller.dart';
 import 'package:ismailmagdy/portfolio/presentation/components/winter_snow/winter_season_helper.dart';
 
-/// Full-screen snow layer. Place it in the root [Stack] above the page and
-/// below the mascot:
-///
-/// ```dart
-/// Stack(children: [
-///   ?child,
-///   const Positioned.fill(child: WinterSnowOverlay()),
-///   const InteractivePixelMascot(...),
-/// ])
-/// ```
-///
-/// Renders nothing outside winter or while the toggle is off. While on, it
-/// only takes pointers that land on snow or a snowball; everything else
-/// passes through to the page.
 class WinterSnowOverlay extends StatefulWidget {
   const WinterSnowOverlay({super.key, this.controller});
 
-  /// Defaults to [SnowPhysicsController.instance].
+  /// Defaults to [SnowPhysicsController.instance]
   final SnowPhysicsController? controller;
 
   @override
@@ -100,7 +86,7 @@ class _WinterSnowOverlayState extends State<WinterSnowOverlay>
           child: MouseRegion(
             cursor: SystemMouseCursors.grab,
             child: Listener(
-              behavior: HitTestBehavior.opaque,
+              behavior: .opaque,
               onPointerDown: _c.pointerDown,
               onPointerMove: _c.pointerMove,
               onPointerUp: _c.pointerUp,
@@ -119,7 +105,7 @@ class _WinterSnowOverlayState extends State<WinterSnowOverlay>
   }
 }
 
-/// Lets a pointer through unless [test] says it is on snow.
+/// Lets a pointer through unless [test] says it is on snow
 class _SnowHitGate extends SingleChildRenderObjectWidget {
   const _SnowHitGate({super.key, required this.test, super.child});
 
@@ -159,7 +145,7 @@ class _SnowPainter extends CustomPainter {
   static const Color _snowShade = Color(0xFFD5E6F5);
   static const Color _snowEdge = Color(0x5582A9CC);
 
-  // Flakes are batched into three size buckets: three draw calls a frame.
+  // Flakes are batched into three size buckets: three draw calls a frame
   static final List<Float32List> _buckets = List.generate(
     3,
     (_) => Float32List(400),
@@ -267,7 +253,7 @@ class _SnowPainter extends CustomPainter {
     if (b.isHeld) {
       canvas.drawCircle(b.pos, r + 4, Paint()..color = const Color(0x3300ADB5));
     }
-    // Contact shadow.
+    // Contact shadow
     canvas.drawOval(
       Rect.fromCenter(
         center: b.pos + Offset(0, r * 0.92),
@@ -301,7 +287,7 @@ class _SnowPainter extends CustomPainter {
       b.pos,
       r,
       Paint()
-        ..style = PaintingStyle.stroke
+        ..style = .stroke
         ..strokeWidth = 1
         ..color = _snowEdge,
     );

@@ -102,7 +102,7 @@ class SnowSurfaceRegistry {
         );
         full = Rect.fromPoints(topLeft, bottomRight);
       } catch (_) {
-        return; // Not in the same render tree any more.
+        return; // Not in the same render tree any more
       }
       if (full.isEmpty || !full.overlaps(bounds.inflate(40))) return;
 

@@ -116,7 +116,6 @@ class ProjectsRepository {
           "Feature Based Architecture",
         ],
         linkedIn: "https://www.linkedin.com/posts/ismailmagdy021_meal-monkey-food-delivery-mobile-app-activity-7382159246274117632-OgEV",
-        instagram: "https://www.instagram.com/p/DPmilNtjf-W/",
         github: "https://github.com/Ismail-Magdy/Meal-Monkey",
       ),
       //
@@ -138,7 +137,6 @@ class ProjectsRepository {
           "UI Animations",
         ],
         linkedIn: "https://www.linkedin.com/posts/ismailmagdy021_book-store-a-simple-application-for-buying-activity-7395995024372477952-MGdS",
-        instagram: "https://www.instagram.com/reel/DRI7ImcgnR6/",
         github: "https://github.com/Ismail-Magdy/Book_Shop",
       ),
       //

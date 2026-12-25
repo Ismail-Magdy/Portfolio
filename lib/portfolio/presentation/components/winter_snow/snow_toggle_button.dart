@@ -41,7 +41,7 @@ class SnowToggleButton extends StatelessWidget {
       child: ValueListenableBuilder<bool>(
         valueListenable: c.enabled,
         builder: (context, on, _) => Row(
-          mainAxisSize: MainAxisSize.min,
+          mainAxisSize: .min,
           children: [
             _RoundGlassButton(
               size: size,
@@ -123,7 +123,7 @@ class _RoundGlassButton extends StatelessWidget {
         toggled: active,
         label: tooltip,
         child: Material(
-          type: MaterialType.transparency,
+          type: .transparency,
           child: InkWell(
             customBorder: const CircleBorder(),
             onTap: onTap,
@@ -134,11 +134,11 @@ class _RoundGlassButton extends StatelessWidget {
               width: size,
               height: size,
               decoration: BoxDecoration(
-                shape: BoxShape.circle,
+                shape: .circle,
                 color: active
                     ? AppColors.primary.withValues(alpha: 0.22)
                     : Colors.white.withValues(alpha: 0.05),
-                border: Border.all(
+                border: .all(
                   color: active
                       ? AppColors.primary.withValues(alpha: 0.75)
                       : Colors.white.withValues(alpha: 0.12),
@@ -169,7 +169,7 @@ class _RoundGlassButton extends StatelessWidget {
                         height: 6,
                         decoration: const BoxDecoration(
                           color: AppColors.primaryRedesign,
-                          shape: BoxShape.circle,
+                          shape: .circle,
                         ),
                       ),
                     ),
