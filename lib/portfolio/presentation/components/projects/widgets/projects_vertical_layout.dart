@@ -40,7 +40,6 @@ class ProjectsVerticalLayout extends StatelessWidget {
     return Column(
       crossAxisAlignment: .center,
       children: [
-        //
         Text(
           project.title,
           textAlign: .center,
@@ -51,13 +50,9 @@ class ProjectsVerticalLayout extends StatelessWidget {
             height: 1.2,
           ),
         ),
-        //
         verticalSpace(32),
-        //
         _buildWideImage(isMobile),
-        //
         verticalSpace(28),
-        //
         Text(
           project.shortDescription,
           textAlign: .center,
@@ -474,7 +469,7 @@ class ProjectsVerticalLayout extends StatelessWidget {
                 "Meet the Team",
                 style: GoogleFonts.poppins(
                   fontSize: 20,
-                  fontWeight: FontWeight.w600,
+                  fontWeight: .w600,
                   color: AppColors.textDark,
                 ),
               ),
@@ -544,7 +539,7 @@ class ProjectsVerticalLayout extends StatelessWidget {
       child: SizedBox(
         width: cardWidth,
         child: Column(
-          mainAxisSize: MainAxisSize.min,
+          mainAxisSize: .min,
           children: [
             // Glowing avatar container
             _buildGlowingAvatar(member.imagePath, avatarSize),
@@ -552,12 +547,12 @@ class ProjectsVerticalLayout extends StatelessWidget {
             // Name
             Text(
               member.name,
-              textAlign: TextAlign.center,
+              textAlign: .center,
               maxLines: 2,
-              overflow: TextOverflow.ellipsis,
+              overflow: .ellipsis,
               style: GoogleFonts.poppins(
                 fontSize: isMobile ? 12 : 13,
-                fontWeight: FontWeight.w600,
+                fontWeight: .w600,
                 color: AppColors.textDark,
                 height: 1.3,
               ),
@@ -566,12 +561,12 @@ class ProjectsVerticalLayout extends StatelessWidget {
             // Role
             Text(
               member.role,
-              textAlign: TextAlign.center,
+              textAlign: .center,
               maxLines: 2,
-              overflow: TextOverflow.ellipsis,
+              overflow: .ellipsis,
               style: GoogleFonts.poppins(
                 fontSize: isMobile ? 10 : 11,
-                fontWeight: FontWeight.w400,
+                fontWeight: .w400,
                 color: AppColors.textDark.withValues(alpha: 0.50),
                 height: 1.3,
               ),
@@ -593,7 +588,7 @@ class ProjectsVerticalLayout extends StatelessWidget {
           width: size + 8,
           height: size + 8,
           decoration: BoxDecoration(
-            shape: BoxShape.circle,
+            shape: .circle,
             gradient: SweepGradient(
               startAngle: borderGlowController.value * 2 * math.pi,
               colors: [
@@ -620,14 +615,14 @@ class ProjectsVerticalLayout extends StatelessWidget {
           width: size,
           height: size,
           decoration: BoxDecoration(
-            shape: BoxShape.circle,
+            shape: .circle,
             color: AppColors.backgroundDark,
-            border: Border.all(color: AppColors.backgroundDark, width: 3),
+            border: .all(color: AppColors.backgroundDark, width: 3),
           ),
           child: ClipOval(
             child: Image.asset(
               imagePath,
-              fit: BoxFit.cover,
+              fit: .cover,
               width: size,
               height: size,
               errorBuilder: (context, error, stackTrace) {
@@ -654,4 +649,3 @@ class ProjectsVerticalLayout extends StatelessWidget {
     }
   }
 }
-//656
