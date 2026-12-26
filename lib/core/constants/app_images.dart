@@ -47,4 +47,10 @@ class AppImages {
       "assets/images/projects/gharsa-cover.webp";
   static const String gharsaImageIn =
       "assets/images/projects/gharsa-cover.webp";
+
+  // Carzo
+  static const String carzoImageOut =
+      "assets/images/projects/carzo_portfolio_cover.webp";
+  static const String carzoImageIn =
+      "assets/images/projects/carzo_portfolio_cover.webp";
 }

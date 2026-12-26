@@ -6,9 +6,32 @@ class ProjectsRepository {
   List<ProjectModel> getProjects() {
     return [
       //
-      // Gharsa
+      // Carzo
       ProjectModel(
         id: "0",
+        title: "Carzo",
+        imageOut: AppImages.carzoImageOut,
+        imageIn: AppImages.carzoImageIn,
+        shortDescription: "A Flutter car marketplace and automotive services app with REST API integration",
+        longDescription: "Car sales and automotive services mobile application built with Flutter following Clean Architecture, SOLID principles, and BLoC/Cubit state management with GetIt dependency injection. Includes authentication with session handling, brand browsing and brand-filtered car listings, recommended and available vehicles, advanced search and filtering, car comparison, favorites, car details, and integrated automotive services using Dio, Retrofit, SharedPreferences, and CachedNetworkImage",
+        techStack: [
+          "Flutter",
+          "Dart",
+          "REST API",
+          "Clean Architecture",
+          "BLoC,Cubit",
+          "GetIt",
+          "Dio",
+          "Retrofit",
+          "SharedPreferences",
+          "CachedNetworkImage",
+        ],
+        linkedIn: "https://lnkd.in/p/eMsVrbCX",
+        github: "https://github.com/Ismail-Magdy/carzo",
+      ),
+      // Gharsa
+      ProjectModel(
+        id: "1",
         title: "Gharsa",
         imageOut: AppImages.gharsaImageOut,
         imageIn: AppImages.gharsaImageIn,
@@ -28,7 +51,7 @@ class ProjectsRepository {
       ),
       // Rentora
       ProjectModel(
-        id: "1",
+        id: "2",
         title: "Rentora",
         imageOut: "assets/images/projects/rentora.webp",
         imageIn: "assets/images/projects/rentora.webp",
@@ -79,7 +102,7 @@ class ProjectsRepository {
       //
       // Joby App
       ProjectModel(
-        id: "2",
+        id: "3",
         title: "Joby App",
         imageOut: AppImages.jobyImageOut,
         imageIn: AppImages.jobyImageIn,
@@ -101,7 +124,7 @@ class ProjectsRepository {
       //
       // Meal Monkey
       ProjectModel(
-        id: "3",
+        id: "4",
         title: "Meal Monkey",
         imageOut: AppImages.mealMonkeyImageOut,
         imageIn: AppImages.mealMonkeyImageIn,
@@ -121,7 +144,7 @@ class ProjectsRepository {
       //
       // Book Shop
       ProjectModel(
-        id: "4",
+        id: "5",
         title: "Book Shop",
         imageOut: AppImages.bookShopImageOut,
         imageIn: AppImages.bookShopImageIn,
@@ -142,7 +165,7 @@ class ProjectsRepository {
       //
       // Joby Website
       ProjectModel(
-        id: "5",
+        id: "6",
         title: "Joby Website",
         imageOut: AppImages.jobySiteImageOut,
         imageIn: AppImages.jobySiteImageIn,
@@ -158,7 +181,7 @@ class ProjectsRepository {
       //
       // Portfolio
       ProjectModel(
-        id: "6",
+        id: "7",
         title: "Portfolio",
         imageOut: AppImages.portfolioImageOut,
         imageIn: AppImages.portfolioImageIn,
@@ -171,7 +194,7 @@ class ProjectsRepository {
       //
       // Spotify
       ProjectModel(
-        id: "7",
+        id: "8",
         title: "Spotify ",
         imageOut: AppImages.spotifyImageOut,
         imageIn: AppImages.spotifyImageIn,
@@ -196,7 +219,7 @@ class ProjectsRepository {
       //
       // Sytar
       ProjectModel(
-        id: "8",
+        id: "9",
         title: "Sytar",
         imageOut: AppImages.sytarImageOut,
         imageIn: AppImages.sytarImageOut,
